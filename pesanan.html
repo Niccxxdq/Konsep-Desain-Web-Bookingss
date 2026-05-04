@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Riwayat Pesanan - Booking Nest</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#eef3f8;
+        margin:0;
+        padding:20px;
+    }
+
+    .header{
+        background:#1e88e5;
+        color:white;
+        padding:15px 20px;
+        border-radius:10px;
+        margin-bottom:20px;
+    }
+
+    .header h1{
+        margin:0;
+        font-size:22px;
+    }
+
+    .container{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+
+    th, td{
+        padding:12px;
+        border-bottom:1px solid #ddd;
+        text-align:left;
+        font-size:14px;
+    }
+
+    th{
+        background:#f5f5f5;
+    }
+
+    tr:hover{
+        background:#f0f8ff;
+    }
+
+    .badge{
+        padding:4px 8px;
+        background:#1e88e5;
+        color:white;
+        border-radius:5px;
+        font-size:12px;
+    }
+
+    .empty{
+        text-align:center;
+        padding:30px;
+        color:#777;
+    }
+
+    .btn-clear{
+        margin-top:15px;
+        padding:10px 15px;
+        border:none;
+        background:#e53935;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;
+    }
+    .auth{
+        background:#c62828;
+    }
+
+    .btn-clear:hover{
+        background:#c62828;
+    }
+    .btn-kembali{
+        margin-top:15px;
+        padding:10px 15px;
+        border:none;
+        background:#00b3ff;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Riwayat Pesanan</h1>
+    <p>Semua tiket yang sudah dipesan</p>
+</div>
+
+<div class="container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Maskapai</th>
+                <th>Rute</th>
+                <th>Jam</th>
+                <th>Penumpang</th>
+                <th>Kode</th>
+                <th>PNR</th>
+            </tr>
+        </thead>
+        <tbody id="listPesanan"></tbody>
+    </table>
+
+    <div id="empty" class="empty" style="display:none;">
+        Belum ada pesanan tiket
+    </div>
+           
+    <button class="btn-clear" onclick="hapusSemua()">Hapus Semua Pesanan</button>
+    <button class="btn-kembali" onclick="Kembali()">Kembali Ke Beranda</button>
+    
+
+</div>
+
+<script>
+
+// ========================
+// AMBIL DATA PESANAN
+// ========================
+let pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+
+const tbody = document.getElementById("listPesanan");
+const empty = document.getElementById("empty");
+
+// ========================
+// TAMPILKAN DATA
+// ========================
+function render() {
+
+    tbody.innerHTML = "";
+
+    if (pesanan.length === 0) {
+        empty.style.display = "block";
+        return;
+    } else {
+        empty.style.display = "none";
+    }
+
+    pesanan.forEach((t, i) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td><span class="badge">${t.maskapai}</span></td>
+                <td>${t.asal} → ${t.tujuan}</td>
+                <td>${t.jam}</td>
+                <td>${t.penumpang.length}</td>
+                <td>${t.kode}</td>
+                <td>${t.pnr}</td>
+            </tr>
+        `;
+    });
+}
+
+// ========================
+// HAPUS SEMUA PESANAN
+// ========================
+function hapusSemua() {
+    if (confirm("Yakin ingin menghapus semua pesanan?")) {
+        localStorage.removeItem("pesanan");
+        pesanan = [];
+        render();
+    }
+}
+
+// pertama kali load
+render();
+
+function Kembali() {
+    window.location.href = "verifikasi.html"
+}
+
+</script>
+
+</body>
+</html>

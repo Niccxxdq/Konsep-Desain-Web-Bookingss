@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Checkout Penerbangan 💳</h1>
+
+    <div class="layout">
+
+        <!-- KIRI -->
+        <div class="left">
+
+            <!-- DETAIL -->
+            <div class="card highlight">
+                <h3>Detail Penerbangan</h3>
+                <div id="detail"></div>
+            </div>
+
+            <!-- DATA PENUMPANG -->
+            <div class="card">
+                <h3>Data Penumpang</h3>
+
+                <div id="penumpangContainer">
+
+                    <!-- Penumpang 1 -->
+                    <div class="penumpang">
+                        <h4>Penumpang 1</h4>
+                        <input type="text" class="nama" placeholder="Nama Lengkap">
+                        <input type="text" class="ktp" placeholder="Nomor KTP / Passport">
+                        <input type="email" class="email" placeholder="Email">
+                    </div>
+
+                </div>
+
+                <button onclick="tambahPenumpang()" class="btn-tambah">
+                    + Tambah Penumpang
+                </button>
+
+            </div>
+
+            <!-- PEMBAYARAN -->
+            <div class="card">
+                <h3>Metode Pembayaran</h3>
+                <select id="pembayaran">
+                    <option>Transfer Bank</option>
+                    <option>E-Wallet (OVO / DANA)</option>
+                    <option>Kartu Kredit</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- KANAN -->
+        <div class="right">
+            <div class="card sticky">
+
+                <h3>Ringkasan Pembayaran</h3>
+
+                <div class="summary">
+                    <p>Harga Tiket</p>
+                    <p id="harga"></p>
+                </div>
+
+                <div class="summary total">
+                    <p>Total</p>
+                    <p id="total"></p>
+                </div>
+
+                <button onclick="bayar()">Bayar Sekarang</button>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// ========================
+// AMBIL PARAMETER
+// ========================
+const params = new URLSearchParams(window.location.search);
+
+const maskapai = params.get("maskapai");
+const jam = params.get("jam");
+const harga = parseInt(params.get("harga")) || 0;
+const asal = params.get("asal") || "-";
+const tujuan = params.get("tujuan") || "-";
+
+// ========================
+// LOAD HALAMAN
+// ========================
+document.addEventListener("DOMContentLoaded", function() {
+
+    // tampilkan detail
+    document.getElementById("detail").innerHTML = `
+        <p><b>${maskapai}</b></p>
+        <p>${asal} → ${tujuan}</p>
+        <p>🕒 ${jam}</p>
+    `;
+
+    // tampilkan harga
+    document.getElementById("harga").innerText = "Rp " + harga.toLocaleString();
+    document.getElementById("total").innerText = "Rp " + harga.toLocaleString();
+
+    // auto isi dari profil
+    const profile = JSON.parse(localStorage.getItem("profileData"));
+
+    if (profile) {
+        document.querySelector(".nama").value = profile.name || "";
+        document.querySelector(".email").value = profile.email || "";
+    }
+
+});
+
+// ========================
+// TAMBAH PENUMPANG
+// ========================
+let jumlah = 1;
+
+function tambahPenumpang() {
+    jumlah++;
+
+    const container = document.getElementById("penumpangContainer");
+
+    const div = document.createElement("div");
+    div.classList.add("penumpang");
+
+    div.innerHTML = `
+        <h4>Penumpang ${jumlah}</h4>
+        <input type="text" class="nama" placeholder="Nama Lengkap">
+        <input type="text" class="ktp" placeholder="Nomor KTP / Passport">
+        <input type="email" class="email" placeholder="Email">
+    `;
+
+    container.appendChild(div);
+}
+
+// ========================
+// VALIDASI
+// ========================
+function bayar() {
+
+    const semuaPenumpang = document.querySelectorAll(".penumpang");
+    let dataPenumpang = [];
+
+    for (let i = 0; i < semuaPenumpang.length; i++) {
+
+        const nama = semuaPenumpang[i].querySelector(".nama").value;
+        const ktp = semuaPenumpang[i].querySelector(".ktp").value;
+        const email = semuaPenumpang[i].querySelector(".email").value;
+
+        if (!nama || !ktp || !email) {
+            alert("Isi semua data penumpang!");
+            return;
+        }
+
+        dataPenumpang.push({ nama, ktp, email });
+    }
+
+    // ========================
+    // SIMPAN DATA E-TIKET
+    // ========================
+    const etiket = {
+        maskapai,
+        asal,
+        tujuan,
+        jam,
+        harga,
+        penumpang: dataPenumpang,
+        tanggal: new Date().toLocaleString()
+    };
+
+    localStorage.setItem("eticket", JSON.stringify(etiket));
+
+    alert("Pembayaran berhasil! 🎉");
+
+    // pindah ke halaman tiket
+    window.location.href = "eticket.html";
+}
+localStorage.removeItem("savedTicket");
+</script>
+
+</body>
+</html>

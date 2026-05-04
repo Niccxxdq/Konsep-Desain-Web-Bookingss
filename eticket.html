@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>E-Tiket</title>
+
+<link rel="stylesheet" href="eticket.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <h1>E-ticket / E-tiket</h1>
+        <p>Departure Flight / Penerbangan Pergi</p>
+    </div>
+    <div class="brand">Booking Nest </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="flight">
+
+        <div class="flight-left">
+            <div class="logo-wrap">
+    <img id="logoMaskapai" src="" alt="logo">
+    <span id="maskapai">Lion Air</span>
+</div>
+
+            <div>
+                <div>
+                    <span class="time" id="jamBerangkat"></span>
+                    <span id="asal"></span>
+                </div>
+                <div class="city">Keberangkatan</div>
+
+                <br>
+
+                <div>
+                    <span class="time" id="jamTiba"></span>
+                    <span id="tujuan"></span>
+                </div>
+                <div class="city">Tujuan</div>
+            </div>
+        </div>
+
+        <div class="flight-right">
+            <p>Booking ID</p>
+            <div class="code" id="kode"></div>
+
+            <p>PNR</p>
+            <div class="code" id="pnr"></div>
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="info-bar">
+        <div>🪪 Tunjukkan e-tiket saat check-in</div>
+        <div>⏰ Check-in 90 menit sebelum</div>
+        <div>ℹ️ Waktu bandara lokal</div>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Penumpang</th>
+                <th>Rute</th>
+                <th>Type</th>
+                <th>Bagasi</th>
+            </tr>
+        </thead>
+        <tbody id="penumpangList"></tbody>
+    </table>
+
+    <button class="btn" onclick="window.print()">Print Tiket</button>
+
+<button class="btn secondary" onclick="lihatPesanan()">
+    Lihat Pesanan
+</button>
+
+    <div class="footer">
+        © Booking Nest - E-Ticket System
+    </div>
+
+</div>
+
+<script>
+// ========================
+// AMBIL DATA TIKET
+// ========================
+const data = JSON.parse(localStorage.getItem("eticket"));
+
+if (!data) {
+    document.body.innerHTML = "<h2>Tiket tidak ditemukan</h2>";
+    throw new Error("No ticket data");
+}
+
+// ========================
+// LOGO MASKAPAI
+// ========================
+const logoMap = {
+    "Lion Air": "img/lion air.png",
+    "Garuda Indonesia": "img/logogaruda.jpg",
+    "Citilink": "img/citilink.png",
+    "Batik Air": "img/batik1.png",
+    "AirAsia": "img/airasia.png",
+    "Malaysia Airlanes": "img/malaysia.png",
+    "Etihad Airways": "img/etihad.png",
+    "Sriwijaya Air": "img/sriwijaya.png",
+    "Firefly": "img/fire.png",
+    "Indonesia AIR ASIA": "img/airindo.png",
+    "Trans Nusa": "img/transnusa.png",
+    "Wings Air": "img/wings.png",
+};
+
+document.getElementById("logoMaskapai").src =
+    logoMap[data.maskapai] || "img/lokasii.png";
+
+// ========================
+// RANDOM KODE & PNR
+// ========================
+function randomKode() {
+    return Math.floor(10000000 + Math.random() * 90000000);
+}
+
+function randomPNR() {
+    return Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+// ========================
+// JAM TIBA (estimasi 2 jam)
+// ========================
+function estimateArrival(time) {
+    let [h, m] = time.split(":").map(Number);
+    h += 2;
+    if (h >= 24) h -= 24;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+// ========================
+// TAMPILKAN DATA
+// ========================
+document.getElementById("maskapai").innerText = data.maskapai;
+document.getElementById("asal").innerText = data.asal;
+document.getElementById("tujuan").innerText = data.tujuan;
+
+document.getElementById("jamBerangkat").innerText = data.jam;
+document.getElementById("jamTiba").innerText = estimateArrival(data.jam);
+
+document.getElementById("kode").innerText = randomKode();
+document.getElementById("pnr").innerText = randomPNR();
+
+// ========================
+// PENUMPANG LIST
+// ========================
+let html = "";
+
+if (Array.isArray(data.penumpang)) {
+    data.penumpang.forEach((p, i) => {
+        html += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${p.nama}</td>
+                <td>${data.asal} → ${data.tujuan}</td>
+                <td>Dewasa</td>
+                <td>Max 20 kg</td>
+            </tr>
+        `;
+    });
+}
+
+document.getElementById("penumpangList").innerHTML = html;
+
+// ========================
+// SIMPAN KE RIWAYAT PESANAN (ANTI DUPLIKAT)
+// ========================
+if (!localStorage.getItem("savedTicket")) {
+
+    let pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+
+    pesanan.push({
+        maskapai: data.maskapai,
+        asal: data.asal,
+        tujuan: data.tujuan,
+        jam: data.jam,
+        penumpang: data.penumpang,
+        kode: randomKode(),
+        pnr: randomPNR(),
+        createdAt: new Date().toISOString()
+    });
+
+    localStorage.setItem("pesanan", JSON.stringify(pesanan));
+    localStorage.setItem("savedTicket", "true");
+}
+function lihatPesanan() {
+    window.location.href = "pesanan.html";
+}
+</script>
+
+</body>
+</html>

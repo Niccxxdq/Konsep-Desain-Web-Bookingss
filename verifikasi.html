@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Booking</title>
+    <link rel="stylesheet" href="verifikasi.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <div class="logo">Booking Nest</div>
+
+        <nav>
+            <ul>
+                <li><a href="maskapai.html">Maskapai</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="produkpopuler.html">Produk Populer</a></li>
+                <li><a href="bantuan.html">Customer Service</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth">
+            <div class="profile-circle" id="profileBtn">NH</div>
+        </div>
+    </div>
+
+    <!-- PROFILE PANEL -->
+    <div class="profile-panel" id="profilePanel">
+        <div class="panel-header">
+            <div class="profile-avatar">NH</div>
+            <div>
+                <h3 id="profileName">Nur Haidi</h3>
+                <span class="badge">Pengguna Baru</span>
+            </div>
+            <span class="close-btn" id="closeBtn">✕</span>
+        </div>
+
+        <div class="panel-body">
+            <div class="info-card">
+                <p><strong>Email</strong></p>
+                <p id="profileEmail">nurhaidi@gmail.com</p>
+            </div>
+
+            <div class="info-card">
+                <p><strong>Verifikasi akun</strong></p>
+                <p>Belum Verifikasi</p>
+            </div>
+
+            <div class="info-card">
+                <p><strong>Alamat Pengguna</strong></p>
+                <p id="profileAddress">Tambahkan</p>
+            </div>
+            
+            <div class="info-card" onclick="lihatPesanan()">Pesanan</div>
+           
+            <button class="edit-btn">Edit Profil</button>
+        </div>
+    </div>
+
+    <!-- EDIT MODE -->
+    <div id="profileEdit" class="modal">
+  <div class="modal-content">
+
+    <span class="close-edit" id="closeEdit">✕</span>
+
+    <h2>Edit Profil</h2>
+
+    <div class="form-group">
+      <label>Nama</label>
+      <input type="text" id="editName">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="editEmail">
+    </div>
+
+    <div class="form-group">
+      <label>Alamat</label>
+      <input type="text" id="editAddress">
+    </div>
+
+    <div class="btn-group">
+      <button id="saveBtn" class="btn-save">Simpan</button>
+      <button id="cancelBtn" class="btn-cancel">Batal</button>
+      <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+
+  </div>
+</div>
+    <!-- JUDUL -->
+    <div class="judul">
+        <marquee><h1>Temukan promo penerbangan terbaik </h1></marquee>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+
+        <form action="hasil.html" method="GET" class="search-box">
+
+    <div class="row">
+    <div class="input-group">
+        <label>Berangkat dari</label>
+        <select name="asal">
+            <option value="Jakarta">Jakarta Halim Perdana Kusuma (HPK)</option>
+            <option value="Palembang"> Palembang Sultan Mahmud Badaruddin II (PLM)</option>
+            <option value="Bandung">Bandung Husein Sastranegara (BDO)</option>
+            <option value="Medan">Medan Kualanamu (KNO)</option>
+            <option value="Banda Aceh">Aceh Sultan Iskadar Muda (SIM)</option>
+            <option value="Pekanbaru">Pekanbaru Sultan Syarif II (SSI)</option>
+            <option value="Tanjung Pinang">Tanjung Pinang Raja Hasi Fisabilillah (RHF)</option>
+            <option value="Padang">Padang Minangkabau (MGB)</option>
+            <option value="Jambi">Jambi Sultan Thaha (STH)</option>
+            <option value="Pangkal Pinang">Pangkal Pinang Depati Amir (DPA)</option>
+            <option value="Bengkulu">Bengkulu Fatmawati (FTW)</option>
+            <option value="Bandar Lampung">Bandar Lampung Raden Inten II (RDN)</option>
+            <option value="Tangerang">Tangerang Soekarno Hatta (CGK)</option>
+            <option value="Semarang">Semarang Ahmad Yani (ADY)</option>
+            <option value="Yogyakarta">Yogyakarta Adi Sucipto (ASO)</option>
+            <option value="Surabaya">Surabaya Juanda (JND)</option>
+            <option value="Denpasar">Denpasar I Gusti Ngurah Rai (IGNR)</option>
+            <option value="Mataram">Mataram Lombok (LMK)</option>
+            <option value="Kupang">Kupang El Tari (KNO)</option>
+            <option value="Tanjung Selor">Tanjung Selor Tanjung Harapan (TGH)</option>
+
+
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Pergi ke</label>
+        <select name="tujuan">
+            <option value="Palembang"> Palembang Sultan Mahmud Badaruddin II (PLM)</option>
+            <option value="Bandung">Bandung Husein Sastranegara (BDO)</option>
+            <option value="Medan">Medan Kualanamu (KNO)</option>
+            <option value="Banda Aceh">Aceh Sultan Iskadar Muda (SIM)</option>
+            <option value="Pekanbaru">Pekanbaru Sultan Syarif II (SSI)</option>
+            <option value="Tanjung Pinang">Tanjung Pinang Raja Hasi Fisabilillah (RHF)</option>
+            <option value="Padang">Padang Minangkabau (MGB)</option>
+            <option value="Jambi">Jambi Sultan Thaha (STH)</option>
+            <option value="Pangkal Pinang">Pangkal Pinang Depati Amir (DPA)</option>
+            <option value="Bengkulu">Bengkulu Fatmawati (FTW)</option>
+            <option value="Bandar Lampung">Bandar Lampung Raden Inten II (RDN)</option>
+            <option value="Tangerang">Tangerang Soekarno Hatta (CGK)</option>
+            <option value="Semarang">Semarang Ahmad Yani (ADY)</option>
+            <option value="Yogyakarta">Yogyakarta Adi Sucipto (ASO)</option>
+            <option value="Surabaya">Surabaya Juanda (JND)</option>
+            <option value="Denpasar">Denpasar I Gusti Ngurah Rai (IGNR)</option>
+            <option value="Mataram">Mataram Lombok (LMK)</option>
+            <option value="Kupang">Kupang El Tari (KNO)</option>
+            <option value="Tanjung Selor">Tanjung Selor Tanjung Harapan (TGH)</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="input-group">
+        <label>Tanggal</label>
+        <input type="date" name="tanggal">
+    </div>
+
+    <div class="input-group">
+        <label>Penumpang</label>
+        <select name="penumpang">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option >
+
+        </select>
+    </div>
+</div>
+
+    <button type="submit" class="btn-cari">Cari Tiket</button>
+
+</form>
+    </div>
+</header>
+
+<!-- FITUR -->
+<section class="features">
+    <div class="card">
+        <h3>🌟 Favorit traveler</h3>
+        <p>Dipercaya oleh jutaan pengguna</p>
+    </div>
+    <div class="card">
+        <h3>⏰ Layanan 24 jam</h3>
+        <p>Customer service siap membantu</p>
+    </div>
+    <div class="card">
+        <h3>💳 Tanpa biaya</h3>
+        <p>Harga transparan tanpa tambahan</p>
+    </div>
+    <div class="card">
+        <h3>📱 Mudah</h3>
+        <p>Booking cepat dan praktis</p>
+    </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7" alt="">
+    <div class="banner-text">Keajaiban sedang berlangsung</div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+    <h2>Dapatkan update status penerbangan</h2>
+    <p>Lacak lebih dari 110.000 penerbangan secara real-time</p>
+</section>
+
+<!-- INFO -->
+<section class="info">
+    <h2>Bandingkan harga tiket pesawat</h2>
+    <p>Temukan harga terbaik dari berbagai maskapai</p>
+</section>
+
+<section class="destinations">
+  <h2>Destinasi Terpopuler</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="img/tokyo.jpg">
+      <span>Jepang</span>
+    </div>
+
+    <div class="card">
+      <img src="img/kualalumpur.jpg">
+      <span>Malaysia</span>
+    </div>
+
+    <div class="card">
+      <img src="img/singapura.jpg">
+      <span>Singapura</span>
+    </div>
+
+    <div class="card">
+      <img src="img/thailand.jpg">
+      <span>Thailand</span>
+    </div>
+
+    <div class="card">
+      <img src="img/korea.jpg">
+      <span>Korea</span>
+    </div>
+
+    <div class="card">
+      <img src="img/china.jpg">
+      <span>China</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Booking Nest - All Rights Reserved</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const profileBtn = document.getElementById("profileBtn");
+    const panel = document.getElementById("profilePanel");
+    const closeBtn = document.getElementById("closeBtn");
+
+    const nameText = document.getElementById("profileName");
+    const emailText = document.getElementById("profileEmail");
+    const addressText = document.getElementById("profileAddress");
+
+    const editButton = document.querySelector(".edit-btn");
+
+    const profileEdit = document.getElementById("profileEdit");
+    const editName = document.getElementById("editName");
+    const editEmail = document.getElementById("editEmail");
+    const editAddress = document.getElementById("editAddress");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const closeEdit = document.getElementById("closeEdit");
+
+    // ========================
+    // FUNGSI INISIAL
+    // ========================
+    function getInitials(name) {
+        return name.split(" ").map(n => n[0]).join("").toUpperCase();
+    }
+
+    // ========================
+    // PANEL PROFIL
+    // ========================
+    profileBtn.onclick = () => panel.style.display = "block";
+    closeBtn.onclick = () => panel.style.display = "none";
+
+    window.onclick = (e) => {
+        if (!panel.contains(e.target) && e.target !== profileBtn) {
+            panel.style.display = "none";
+        }
+    };
+
+    // ========================
+    // LOAD DATA
+    // ========================
+    const saved = JSON.parse(localStorage.getItem("profileData"));
+
+    if (saved) {
+        nameText.textContent = saved.name;
+        emailText.textContent = saved.email;
+        addressText.textContent = saved.address || "Belum diisi";
+
+        document.querySelector(".profile-circle").textContent = getInitials(saved.name);
+        document.querySelector(".profile-avatar").textContent = getInitials(saved.name);
+    }
+
+    // ========================
+    // BUKA MODAL EDIT
+    // ========================
+    editButton.onclick = function() {
+        profileEdit.style.display = "flex";
+
+        editName.value = nameText.textContent;
+        editEmail.value = emailText.textContent;
+        editAddress.value = addressText.textContent;
+    };
+
+    // ========================
+    // TUTUP MODAL
+    // ========================
+    cancelBtn.onclick = function() {
+        profileEdit.style.display = "none";
+    };
+
+    closeEdit.onclick = function() {
+        profileEdit.style.display = "none";
+    };
+
+    // klik luar modal
+    window.addEventListener("click", function(e) {
+        if (e.target === profileEdit) {
+            profileEdit.style.display = "none";
+        }
+    });
+
+    // ========================
+    // SIMPAN
+    // ========================
+    saveBtn.onclick = function() {
+
+        const data = {
+            name: editName.value,
+            email: editEmail.value,
+            address: editAddress.value
+        };
+
+        localStorage.setItem("profileData", JSON.stringify(data));
+
+        nameText.textContent = data.name;
+        emailText.textContent = data.email;
+        addressText.textContent = data.address;
+
+        document.querySelector(".profile-circle").textContent = getInitials(data.name);
+        document.querySelector(".profile-avatar").textContent = getInitials(data.name);
+
+        profileEdit.style.display = "none";
+    };
+
+});
+
+// ========================
+// LOGOUT
+// ========================
+function logout() {
+    localStorage.removeItem("profileData");
+    alert("Berhasil logout!");
+    window.location.href = "login.html";
+}
+function lihatPesanan() {
+    window.location.href = "pesanan.html";
+}
+
+</script>
+
+</body>
+</html>
